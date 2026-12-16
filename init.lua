@@ -47,6 +47,8 @@ if not vim.g.vscode then
     "https://github.com/MunifTanjim/nui.nvim",
     "https://github.com/nvim-neo-tree/neo-tree.nvim",
     "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+    "https://github.com/brianhuster/live-preview.nvim",
+    "https://github.com/obsidian-nvim/obsidian.nvim",
     "https://github.com/github/copilot.vim",
     "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/stevearc/conform.nvim",
@@ -159,6 +161,8 @@ if not vim.g.vscode then
   require("telescope").setup({})
   require("plugins.neo-tree")
   require("plugins.render-markdown")
+  require("plugins.live-preview")
+  require("plugins.obsidian")
   require("gitsigns").setup()
   require("plugins.conform")
   require("satellite").setup()

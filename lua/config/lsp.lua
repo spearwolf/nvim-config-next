@@ -8,6 +8,7 @@ require("mason-tool-installer").setup({
     "gopls",
     "ts_ls",
     "jsonls",
+    "marksman",
     "stylua",
     "prettier",
     "goimports",
