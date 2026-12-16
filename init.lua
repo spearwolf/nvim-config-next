@@ -26,7 +26,23 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 })
 
 if not vim.g.vscode then
+  -- Nach einem Plugin-Update müssen die Treesitter-Parser zur Query-Version passen.
+  -- Muss vor vim.pack.add() registriert sein, sonst verpasst es das Event.
+  vim.api.nvim_create_autocmd("PackChanged", {
+    callback = function(ev)
+      if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+        if not ev.data.active then
+          vim.cmd.packadd("nvim-treesitter")
+        end
+        vim.cmd("TSUpdate")
+      end
+    end,
+  })
+
   vim.pack.add({
+    "https://github.com/nvim-treesitter/nvim-treesitter",
+    "https://github.com/nvim-treesitter/nvim-treesitter-context",
+    "https://github.com/HiPhish/rainbow-delimiters.nvim",
     "https://github.com/mason-org/mason.nvim",
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/mason-org/mason-lspconfig.nvim",
@@ -58,6 +74,9 @@ if not vim.g.vscode then
     "https://github.com/RaafatTurki/corn.nvim",
     "https://github.com/folke/noice.nvim",
     "https://github.com/coder/claudecode.nvim",
+    "https://github.com/folke/snacks.nvim",
+    "https://github.com/Bekaboo/dropbar.nvim",
+    "https://github.com/sphamba/smear-cursor.nvim",
     { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
     "https://github.com/navarasu/onedark.nvim",
     "https://github.com/EdenEast/nightfox.nvim",
@@ -97,6 +116,12 @@ if not vim.g.vscode then
   local function get_hostname()
     local name = vim.uv.os_gethostname()
     return name:match("^([^.]+)")
+  end
+
+  -- Neovide-Eyecandy für alle Hosts; eine Host-Datei darf es danach überschreiben
+  if vim.g.neovide then
+    vim.g.neovide_cursor_vfx_mode = "railgun" -- "pixiedust", "torpedo", "sonicboom", "ripple", "wireframe"
+    vim.g.neovide_floating_corner_radius = 0.3
   end
 
   local ok, _ = pcall(require, "hosts." .. get_hostname())
@@ -153,6 +178,11 @@ if not vim.g.vscode then
   end
 
   require("config.lsp")
+  require("plugins.treesitter")
+  require("plugins.treesitter-context")
+  require("plugins.snacks")
+  require("plugins.dropbar")
+  require("plugins.smear-cursor")
   require("plugins.aerial")
   require("plugins.blink")
   require("plugins.lualine")
@@ -223,6 +253,9 @@ if not vim.g.vscode then
   local builtin = require("telescope.builtin")
   vim.keymap.set("n", "<leader>f", builtin.live_grep, { desc = "live grep" })
   vim.keymap.set("n", "<leader>?", builtin.help_tags, { desc = "help tags" })
+  vim.keymap.set("n", "<leader>cs", function()
+    builtin.colorscheme({ enable_preview = true, ignore_builtins = true })
+  end, { desc = "Colorscheme mit Live-Preview" })
 
   vim.keymap.set("n", "<C-S-i>", function()
     require("conform").format({ async = true, lsp_format = "fallback" })

@@ -20,9 +20,9 @@ Plugin-API ist `vim.pack` (Neovim-Core, kein lazy.nvim/packer): `add`, `get`, `u
 Ein einziger Ladepfad, kein Lazy-Loading, keine Spec-Tabellen. `init.lua` arbeitet strikt von oben nach unten:
 
 1. Leader (`,`) setzen, `common.vim` sourcen
-2. `vim.pack.add({...})` — die vollständige Plugin-Liste, eine flache Tabelle
+2. `PackChanged`-Hook (`:TSUpdate` nach Update von nvim-treesitter), danach `vim.pack.add({...})` — die vollständige Plugin-Liste, eine flache Tabelle
 3. Setup der Colorschemes, die Optionen brauchen (onedark, fluoromachine, cyberdream)
-4. Host-Override: `pcall(require, "hosts." .. hostname)`
+4. Neovide-Eyecandy für alle Hosts (`neovide_cursor_vfx_mode`, Corner-Radius), dann Host-Override: `pcall(require, "hosts." .. hostname)`
 5. `require("plugins.*")` / `require("config.lsp")`
 6. Globale Keymaps (Lua-Block + ein `vim.cmd([[...]])`-Heredoc mit Vimscript-Mappings)
 
@@ -32,11 +32,15 @@ Ab Zeile 20 liegt alles in `if not vim.g.vscode then ... end`. Unter der VSCode-
 
 ### Host-Overrides
 
-`lua/hosts/<hostname>.lua`, wobei der Hostname bis zum ersten Punkt gekürzt wird. Schlägt das `pcall` fehl, greift der Default-Zweig in `init.lua` mit GUI-Einstellungen und Colorscheme. Existiert die Host-Datei, läuft der Default-Zweig **gar nicht** — die Host-Datei muss Neovide-Optionen und Colorscheme selbst vollständig setzen. Aktuell nur `pockie.lua`.
+`lua/hosts/<hostname>.lua`, wobei der Hostname bis zum ersten Punkt gekürzt wird. Schlägt das `pcall` fehl, greift der Default-Zweig in `init.lua` mit GUI-Einstellungen und Colorscheme. Existiert die Host-Datei, läuft der Default-Zweig **gar nicht** — die Host-Datei muss Neovide-Optionen und Colorscheme selbst vollständig setzen (nur das Eyecandy aus Schritt 4 gilt schon vorher und darf überschrieben werden). Aktuell `macbook-wolfger.lua`, `mzero.lua`, `pockie.lua`.
 
 ### `lua/plugins/*.lua`
 
 Eine Datei pro Plugin, ohne Rückgabewert: Die Datei ruft beim `require` direkt `setup()` auf und registriert ihre eigenen Keymaps (`aerial.lua` → `<F2>`). Eine Datei ist nur aktiv, wenn `init.lua` sie explizit requiert — eine Datei in `lua/plugins/`, die dort fehlt, ist tot und nicht etwa lazy geladen.
+
+### Treesitter
+
+`lua/plugins/treesitter.lua`: nvim-treesitter (main-Branch) liefert nur Parser und Queries, die Liste `languages` steht oben in der Datei. Ein `FileType`-Autocmd startet `vim.treesitter.start()` für jeden Buffer mit vorhandenem Parser — Neovim selbst tut das nur für wenige mitgelieferte Sprachen. Braucht `tree-sitter` (CLI) und `cc`. Darauf bauen rainbow-delimiters (ohne Setup, lädt sich selbst), treesitter-context, dropbar, Folding und die `<C-Up>`-Selektion.
 
 ### LSP
 
