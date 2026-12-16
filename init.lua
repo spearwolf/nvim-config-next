@@ -63,6 +63,8 @@ if not vim.g.vscode then
     "https://github.com/maxmx03/fluoromachine.nvim",
     "https://github.com/0x-ximon/acario.nvim",
     "https://github.com/jonestristand/dune.nvim",
+    "https://github.com/cocopon/iceberg.vim",
+    { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
   })
 
   require("onedark").setup({
