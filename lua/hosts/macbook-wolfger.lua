@@ -9,7 +9,10 @@ if not vim.g.vscode then
     -- vim.cmd.colorscheme("vague")
     -- vim.cmd.colorscheme("dune-tleilaxu")
     -- vim.cmd.colorscheme("kanagawa-dragon")
-    vim.cmd.colorscheme("fluoromachine")
+    -- vim.cmd.colorscheme("tokyonight-storm")
+    -- vim.cmd.colorscheme("fluoromachine")
+    vim.cmd.colorscheme("dune-harkonnen")
+    -- vim.cmd.colorscheme("tokyonight")
 
     vim.g.neovide_input_ime = false
 
@@ -21,6 +24,7 @@ if not vim.g.vscode then
       set signcolumn=yes
     ]])
     -- vim.cmd.colorscheme("tokyonight-storm")
-    vim.cmd.colorscheme("onedark")
+    vim.cmd.colorscheme("kanagawa-dragon")
+    -- vim.cmd.colorscheme("onedark")
   end
 end
