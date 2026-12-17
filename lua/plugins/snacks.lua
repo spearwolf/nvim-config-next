@@ -32,10 +32,6 @@ require("snacks").setup({
   -- mit Kitty-Grafikprotokoll (Ghostty, Kitty, WezTerm) — in Neovide schaltet es sich selbst ab.
   -- Formate jenseits von PNG konvertiert ImageMagick (`magick`).
   image = { enabled = true },
-
-  -- Einrückungslinien mit hervorgehobenem Scope. Ohne Animation: die baut den Scope sonst bei
-  -- jedem Wechsel bis zu 500 ms lang auf, und das fühlt sich wie Eingabe-Lag an.
-  indent = { enabled = true, animate = { enabled = false } },
 })
 
 local map = vim.keymap.set

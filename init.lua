@@ -64,7 +64,6 @@ if not vim.g.vscode then
     "https://github.com/nvim-neo-tree/neo-tree.nvim",
     "https://github.com/MeanderingProgrammer/render-markdown.nvim",
     "https://github.com/brianhuster/live-preview.nvim",
-    "https://github.com/obsidian-nvim/obsidian.nvim",
     "https://github.com/github/copilot.vim",
     "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/stevearc/conform.nvim",
@@ -144,7 +143,8 @@ if not vim.g.vscode then
       -- vim.cmd.colorscheme("catppuccin-latte")
       -- vim.cmd.colorscheme("catppuccin-frappe")
       -- vim.cmd.colorscheme("dune-atreides")
-      vim.cmd.colorscheme("dune-tleilaxu")
+      -- vim.cmd.colorscheme("dune-tleilaxu")
+      vim.cmd.colorscheme("rose-pine")
       -- require("onedark").load()
 
       vim.g.neovide_input_ime = false
@@ -161,7 +161,7 @@ if not vim.g.vscode then
       -- vim.cmd.colorscheme("dayfox")
       -- vim.cmd.colorscheme("dawnfox")
       -- vim.cmd.colorscheme("cyberdream")
-      -- vim.cmd.colorscheme("vague")
+      vim.cmd.colorscheme("vague")
       -- vim.cmd.colorscheme("cyberdream")
       -- vim.cmd.colorscheme("acario_dark")
       -- vim.cmd.colorscheme("acario_light")
@@ -171,7 +171,7 @@ if not vim.g.vscode then
       -- vim.cmd.colorscheme("fluoromachine")
       -- vim.cmd.colorscheme("kanagawa")
       -- vim.cmd.colorscheme("cyberdream-muted")
-      vim.cmd.colorscheme("kanagawa-dragon")
+      -- vim.cmd.colorscheme("kanagawa-dragon")
       -- require("onedark").load()
       -- vim.cmd.colorscheme("tokyonight-storm")
     end
@@ -192,7 +192,6 @@ if not vim.g.vscode then
   require("plugins.neo-tree")
   require("plugins.render-markdown")
   require("plugins.live-preview")
-  require("plugins.obsidian")
   require("gitsigns").setup()
   require("plugins.conform")
   require("satellite").setup()
