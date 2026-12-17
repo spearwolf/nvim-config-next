@@ -201,6 +201,27 @@ if not vim.g.vscode then
   require("plugins.noice")
   require("plugins.claudecode")
 
+  -- 'scrolloff' gilt auch über das Dateiende hinaus: unten bleiben so viele Leerzeilen sichtbar.
+  -- 'scrolloffpad' kann das nicht: es zentriert den Cursor, und die Ansicht springt um ein halbes Fenster.
+  vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+    callback = function()
+      local height, cursor = vim.fn.winheight(0), vim.fn.line(".")
+      local scrolloff = math.min(vim.o.scrolloff, math.floor((height - 1) / 2))
+      local missing = scrolloff - (vim.fn.line("$") - cursor)
+      if vim.bo.buftype ~= "" or missing <= 0 then
+        return
+      end
+      local first = vim.fn.line("w0")
+      local top = first
+      while top < cursor and vim.api.nvim_win_text_height(0, { start_row = top - 1 }).all + missing > height do
+        top = top + 1
+      end
+      if top > first then
+        vim.fn.winrestview({ topline = top })
+      end
+    end,
+  })
+
   -- === key === ========================================== === --
 
   -- Move Lines

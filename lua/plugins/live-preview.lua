@@ -10,3 +10,4 @@ vim.keymap.set("n", "<leader>mp", function()
     vim.cmd("LivePreview start")
   end
 end, { desc = "Markdown: Live-Preview an/aus" })
+vim.keymap.set("n", "<F5>", "<leader>mp", { remap = true, desc = "Markdown: Live-Preview an/aus" })
