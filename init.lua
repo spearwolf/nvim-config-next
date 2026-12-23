@@ -126,7 +126,7 @@ if not vim.g.vscode then
   })
 
   local function get_hostname()
-    local name = vim.uv.os_gethostname()
+    local name = vim.uv.os_gethostname() or "localhost"
     return name:match("^([^.]+)")
   end
 
