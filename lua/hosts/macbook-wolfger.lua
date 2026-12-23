@@ -15,7 +15,8 @@ if not vim.g.vscode then
     -- vim.cmd.colorscheme("tokyonight")
     -- vim.cmd.colorscheme("terafox")
     -- vim.cmd.colorscheme("iceberg")
-    vim.cmd.colorscheme("rose-pine")
+    -- vim.cmd.colorscheme("rose-pine")
+    require("onedark").load()
 
     vim.g.neovide_input_ime = false
 
