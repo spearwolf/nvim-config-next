@@ -2,7 +2,7 @@
 -- created by spearwolf, may'26
 
 -- recommended setup (outside of neovim, inside your terminal):
--- $ npm i -g neovim tree-sitter-cli
+-- $ npm i -g tree-sitter-cli
 
 vim.g.mapleader = ","
 vim.g.maplocalleader = ","
@@ -26,6 +26,12 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 })
 
 if not vim.g.vscode then
+  -- Kein Plugin bringt Remote-Plugins (rplugin/) mit, die Provider-Hosts braucht niemand
+  vim.g.loaded_node_provider = 0
+  vim.g.loaded_perl_provider = 0
+  vim.g.loaded_python3_provider = 0
+  vim.g.loaded_ruby_provider = 0
+
   -- Nach einem Plugin-Update müssen die Treesitter-Parser zur Query-Version passen.
   -- Muss vor vim.pack.add() registriert sein, sonst verpasst es das Event.
   vim.api.nvim_create_autocmd("PackChanged", {

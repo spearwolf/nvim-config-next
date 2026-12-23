@@ -28,9 +28,12 @@ require("render-markdown").setup({
     -- sign_text erlaubt max. 2 Zellen — das Emoji füllt sie allein, daher ohne Leerzeichen
     -- eins pro Ebene, H1 bis H6
     signs = { "📕", "📗", "📘", "📙", "📓", "📑" },
-    -- die Strichzeile unter Setext-Headlines bleibt stehen, sonst springt das Layout wie bei Codeblöcken
-    show_underline = true,
+    -- Setext-Headlines bleiben ungerendert: das Plugin versteckt ihre Strichzeile per conceal_lines
+    -- (ohne Option dagegen), und das Layout spränge, sobald der Cursor sie trifft
+    setext = false,
   },
+  -- weder latex-Parser noch utftex/latex2text installiert
+  latex = { enabled = false },
   code = {
     -- die ```-Zeilen bleiben immer stehen; ausgeblendet würde das Layout springen, sobald der Cursor sie trifft
     border = "none",
