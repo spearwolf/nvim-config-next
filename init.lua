@@ -34,16 +34,23 @@ if not vim.g.vscode then
 
   -- Nach einem Plugin-Update müssen die Treesitter-Parser zur Query-Version passen.
   -- Muss vor vim.pack.add() registriert sein, sonst verpasst es das Event.
+  -- wait() statt :TSUpdate: das läuft asynchron und stirbt halbfertig, wenn Neovim gleich danach beendet wird.
   vim.api.nvim_create_autocmd("PackChanged", {
     callback = function(ev)
       if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
         if not ev.data.active then
           vim.cmd.packadd("nvim-treesitter")
         end
-        vim.cmd("TSUpdate")
+        require("nvim-treesitter").update(nil, { summary = true }):wait(300000)
       end
     end,
   })
+
+  -- Die Vim-Query von rainbow-delimiters verlangt den Node "dictionnary"; die Grammatik hat den Tippfehler
+  -- inzwischen korrigiert. Ein Query-Name, den es nicht gibt, schaltet Vimscript ab; "blacklist" reicht nicht,
+  -- die Query wird für eingebettetes Vimscript (vim.cmd in Lua) trotzdem geladen.
+  -- Kann weg, sobald das Plugin nachzieht.
+  vim.g.rainbow_delimiters = { query = { vim = "disabled" } }
 
   vim.pack.add({
     "https://github.com/nvim-treesitter/nvim-treesitter",
@@ -95,8 +102,8 @@ if not vim.g.vscode then
 
   require("onedark").setup({
     -- style = "cool",
-    -- style = "deep",
-    style = "darker",
+    style = "deep",
+    -- style = "darker",
     -- style = "warmer",
   })
 
@@ -150,8 +157,8 @@ if not vim.g.vscode then
       -- vim.cmd.colorscheme("catppuccin-frappe")
       -- vim.cmd.colorscheme("dune-atreides")
       -- vim.cmd.colorscheme("dune-tleilaxu")
-      vim.cmd.colorscheme("rose-pine")
-      -- require("onedark").load()
+      -- vim.cmd.colorscheme("rose-pine")
+      require("onedark").load()
 
       vim.g.neovide_input_ime = false
     else

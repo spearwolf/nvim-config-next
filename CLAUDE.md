@@ -9,7 +9,7 @@ Persönliche Neovim-Konfiguration (v0.12+). Kein Build, keine Tests, kein Linter
 ```bash
 nvim --headless '+qa'          # lädt die komplette Config, Fehler landen auf stderr
 nvim -c 'checkhealth' -c 'only'
-nvim --headless -c 'lua vim.pack.update()' -c 'qa'   # Plugins aktualisieren
+nvim --headless -c 'lua vim.pack.update(nil, { force = true })' -c 'qa'   # Plugins aktualisieren (ohne force wartet es auf Bestätigung)
 ```
 
 Plugin-API ist `vim.pack` (Neovim-Core, kein lazy.nvim/packer): `add`, `get`, `update`, `del`.
@@ -20,7 +20,7 @@ Plugin-API ist `vim.pack` (Neovim-Core, kein lazy.nvim/packer): `add`, `get`, `u
 Ein einziger Ladepfad, kein Lazy-Loading, keine Spec-Tabellen. `init.lua` arbeitet strikt von oben nach unten:
 
 1. Leader (`,`) setzen, `common.vim` sourcen
-2. `PackChanged`-Hook (`:TSUpdate` nach Update von nvim-treesitter), danach `vim.pack.add({...})` — die vollständige Plugin-Liste, eine flache Tabelle
+2. `PackChanged`-Hook (aktualisiert nach einem Update von nvim-treesitter die Parser und wartet darauf), danach `vim.pack.add({...})` — die vollständige Plugin-Liste, eine flache Tabelle
 3. Setup der Colorschemes, die Optionen brauchen (onedark, fluoromachine, cyberdream)
 4. Neovide-Eyecandy für alle Hosts (`neovide_cursor_vfx_mode`, Corner-Radius), dann Host-Override: `pcall(require, "hosts." .. hostname)`
 5. `require("plugins.*")` / `require("config.lsp")`
@@ -40,7 +40,7 @@ Eine Datei pro Plugin, ohne Rückgabewert: Die Datei ruft beim `require` direkt 
 
 ### Treesitter
 
-`lua/plugins/treesitter.lua`: nvim-treesitter (main-Branch) liefert nur Parser und Queries, die Liste `languages` steht oben in der Datei. Ein `FileType`-Autocmd startet `vim.treesitter.start()` für jeden Buffer mit vorhandenem Parser — Neovim selbst tut das nur für wenige mitgelieferte Sprachen. Braucht `tree-sitter` (CLI) und `cc`. Darauf bauen rainbow-delimiters (ohne Setup, lädt sich selbst), treesitter-context, dropbar, Folding und die `<C-Up>`-Selektion.
+`lua/plugins/treesitter.lua`: nvim-treesitter (main-Branch) liefert nur Parser und Queries, die Liste `languages` steht oben in der Datei. Ein `FileType`-Autocmd startet `vim.treesitter.start()` für jeden Buffer mit vorhandenem Parser — Neovim selbst tut das nur für wenige mitgelieferte Sprachen. Braucht `tree-sitter` (CLI) und `cc`. Darauf bauen rainbow-delimiters (lädt sich selbst; für `vim` per `vim.g.rainbow_delimiters` in `init.lua` abgeschaltet), treesitter-context, dropbar, Folding und die `<C-Up>`-Selektion.
 
 ### LSP
 
